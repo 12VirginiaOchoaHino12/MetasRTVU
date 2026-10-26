@@ -38,15 +38,15 @@ ALTO_BOTON_COPIAR = 46                            # alto del botón Copiar meta
 MOSTRAR_LOGO_ENCABEZADO = True                    # False si el logo ya va en tu imagen
 
 # Colores
-C_AZUL = "#0B2A7A"
-C_AZUL_OSC = "#07194F"
-C_AZUL_CLARO = "#1D4ED8"
+C_AZUL = "#1132B4"
+C_AZUL_OSC = "#000000"
+C_AZUL_CLARO = "#0E09A3"
 C_ROJO = "#E11D2E"
 C_FONDO = "#EAF0F9"
 C_PANEL = "#FFFFFF"
 C_BORDE = "#D3DDEE"
-C_TEXTO = "#0B1F4D"
-C_SUAVE = "#5B6B8C"
+C_TEXTO = "#000000"
+C_SUAVE = "#120097"
 C_HOVER = "#E8EEF9"
 
 FUENTE = "Segoe UI"
@@ -333,7 +333,7 @@ def crear_encabezado(padre):
         y_titulo = centro - 12
 
         id_titulo = texto_con_sombra(
-            lienzo, x, y_titulo, "Metas RTVU",
+            lienzo, x, y_titulo, "METAS",
             fuente_titulo, "#FFFFFF", anchor="w"
         )
         derecha = lienzo.bbox(id_titulo)[2]
@@ -349,7 +349,7 @@ def crear_encabezado(padre):
         )
         texto_con_sombra(
             lienzo, x, centro + 26,
-            "Prepara, guarda y copia publicaciones para Facebook.",
+            "UTO",
             (FUENTE, 11), "#DCE6FF", anchor="w"
         )
 
@@ -868,7 +868,7 @@ def copiar_meta():
 # ==========================================
 
 ventana = tk.Tk()
-ventana.title("Metas RTVU — Facebook")
+ventana.title("Metas — Facebook")
 _ancho = min(1100, ventana.winfo_screenwidth() - 40)
 _alto = min(760, ventana.winfo_screenheight() - 110)
 ventana.geometry(
@@ -919,7 +919,7 @@ panel_izquierdo.rowconfigure(1, weight=1)
 panel_izquierdo.columnconfigure(0, weight=1)
 
 tk.Label(
-    panel_izquierdo, text="PROGRAMAS Y METAS",
+    panel_izquierdo, text="PROGRAMAS",
     font=(FUENTE, 10, "bold"), bg=C_FONDO, fg=C_AZUL
 ).grid(row=0, column=0, sticky="w", pady=(0, 8))
 
@@ -1018,7 +1018,7 @@ entrada_fecha.pack(side="left", padx=10, ipady=4)
 entrada_fecha.bind("<KeyRelease>", actualizar_vista)
 
 tk.Label(
-    fila_fecha, text="Formato AAAA-MM-DD",
+    fila_fecha, text="AAAA-MM-DD",
     font=(FUENTE, 9), bg=C_PANEL, fg=C_SUAVE
 ).pack(side="left")
 
