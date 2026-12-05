@@ -1078,4 +1078,7 @@ actualizar_lista()
 actualizar_vista()
 comprobar_reloj()
 
+import modulos
+modulos.agregar(globals())
+
 ventana.mainloop()
