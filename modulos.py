@@ -1,5 +1,5 @@
-"""Opciones nuevas: Metas, Resúmenes y Prompts.
-No cambia Transmisiones: solo agrega botones debajo del encabezado."""
+"""Opciones: Metas, Resúmenes y Prompts.
+Sólo agrega botones debajo del encabezado."""
 import json
 import os
 import tkinter as tk
@@ -9,7 +9,6 @@ from tkinter import ttk, messagebox
 
 NUMEROS = [f"{n}\ufe0f\u20e3" for n in range(10)] + ["\U0001F51F"]
 CATEGORIAS = ["Liz Melby", "Liz Gladys", "Liz Marcelo", "Resúmenes"]
-TODOS = "Todos los programas"
 
 app = {}  # funciones, colores y ventana del main.py
 
@@ -35,8 +34,7 @@ class Modulo(tk.Frame):
         c = app
         super().__init__(padre, bg=c["C_FONDO"])
         self.tipo = tipo
-        self.ruta = c["CARPETA"] / {"metas": "metas_programas.json",
-                                    "resumenes": "resumenes.json",
+        self.ruta = c["CARPETA"] / {"resumenes": "resumenes.json",
                                     "prompts": "prompts.json"}[tipo]
         self.actual = None      # copia de lo que se abrió
         self.tarea = None
@@ -55,7 +53,7 @@ class Modulo(tk.Frame):
         self.filtro = ttk.Combobox(izq, state="readonly", font=(c["FUENTE"], 10))
         self.filtro.grid(row=0, column=0, sticky="ew", pady=(0, 8))
         self.filtro.bind("<<ComboboxSelected>>", self.cambiar_filtro)
-        self.grupo_filtro = {"metas": TODOS, "resumenes": self.hoy,
+        self.grupo_filtro = {"resumenes": self.hoy,
                              "prompts": CATEGORIAS[0]}[tipo]
         self.tree = ttk.Treeview(izq, style="Metas.Treeview", show="tree",
                                  selectmode="browse")
@@ -98,7 +96,7 @@ class Modulo(tk.Frame):
             etiqueta(2, "Enlace de TikTok")
             entrada(3, self.enlace)
         else:
-            etiqueta(2, "Programa" if tipo == "metas" else "Categoría")
+            etiqueta(2, "Categoría")
             self.combo_grupo = ttk.Combobox(
                 der, textvariable=self.grupo, font=(c["FUENTE"], 10),
                 values=CATEGORIAS if tipo == "prompts" else [],
@@ -111,9 +109,6 @@ class Modulo(tk.Frame):
             for n, emoji in enumerate(NUMEROS):
                 boton(barra, str(n), lambda e=emoji: self.insertar(e + " "),
                       width=2).pack(side="left", padx=1)
-        elif tipo == "metas":
-            boton(barra, "Insertar {fecha}",
-                  lambda: self.insertar("{fecha}")).pack(side="left")
 
         der.rowconfigure(5, weight=1)
         self.area = tk.Text(der, wrap="word", font=(c["FUENTE"], 11),
@@ -139,7 +134,7 @@ class Modulo(tk.Frame):
 
     # ----- lista -----
     def campo_grupo(self):
-        return {"metas": "programa", "resumenes": "dia",
+        return {"resumenes": "dia",
                 "prompts": "categoria"}[self.tipo]
 
     def cargar(self, elegir=None):
@@ -150,10 +145,7 @@ class Modulo(tk.Frame):
             return
         campo = self.campo_grupo()
         grupos = {i.get(campo, "") for i in todos} - {""}
-        if self.tipo == "metas":
-            self.combo_grupo.config(values=sorted(grupos))
-            opciones = [TODOS] + sorted(grupos)
-        elif self.tipo == "resumenes":
+        if self.tipo == "resumenes":
             opciones = sorted(grupos | {self.hoy, self.grupo_filtro}, reverse=True)
         else:
             opciones = CATEGORIAS
@@ -161,8 +153,7 @@ class Modulo(tk.Frame):
             self.grupo_filtro = opciones[0]
         self.filtro.config(values=opciones)
         self.filtro.set(self.grupo_filtro)
-        self.items = [i for i in todos if self.grupo_filtro == TODOS
-                      or i.get(campo) == self.grupo_filtro]
+        self.items = [i for i in todos if i.get(campo) == self.grupo_filtro]
         ids = [i["id"] for i in self.items]
         elegir = elegir or (self.actual and self.actual["id"])
         if elegir not in ids:
@@ -274,8 +265,7 @@ class Modulo(tk.Frame):
         item = {"nombre": "Nuevo", "texto": ""}
         if self.tipo == "resumenes":
             item["enlace"] = ""
-        item[self.campo_grupo()] = (
-            "" if self.grupo_filtro == TODOS else self.grupo_filtro)
+        item[self.campo_grupo()] = self.grupo_filtro
         item.update(base or {})
         item["id"] = uuid.uuid4().hex
         if self.cambiar_lista(lambda todos: todos.append(item)):
@@ -336,8 +326,6 @@ class Modulo(tk.Frame):
         if not self.actual:
             return
         texto = self.area.get("1.0", "end-1c")
-        if self.tipo == "metas":
-            texto = texto.replace("{fecha}", app["fecha_espanol"](date.today()))
         app["ventana"].clipboard_clear()
         app["ventana"].clipboard_append(texto)
         app["ventana"].update()
@@ -357,15 +345,15 @@ class Modulo(tk.Frame):
 def agregar(principal_py):
     app.update(principal_py)
     ventana = app["ventana"]
-    paneles = {"Transmisiones": app["principal"]}
-    for titulo, tipo in (("Metas", "metas"), ("Resúmenes", "resumenes"),
+    paneles = {"Metas": app["principal"]}
+    for titulo, tipo in (("Resúmenes", "resumenes"),
                          ("Prompts", "prompts")):
         paneles[titulo] = Modulo(ventana, tipo)
 
     menu = tk.Frame(app["contenedor_header"], bg=app["C_AZUL"])
     menu.pack(fill="x")
     botones = {}
-    visible = {"titulo": "Transmisiones"}
+    visible = {"titulo": "Metas"}
 
     def mostrar(titulo):
         anterior = paneles[visible["titulo"]]
@@ -387,7 +375,7 @@ def agregar(principal_py):
             activebackground=app["C_AZUL_OSC"], activeforeground="#FFFFFF",
             relief="flat", bd=0, padx=20, pady=6, cursor="hand2")
         botones[titulo].pack(side="left")
-    mostrar("Transmisiones")
+    mostrar("Metas")
 
     def cerrar():
         if all(p.guardar() for p in paneles.values() if isinstance(p, Modulo)):
