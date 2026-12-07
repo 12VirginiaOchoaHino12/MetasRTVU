@@ -13,7 +13,7 @@ from rtvu.almacen import AlmacenModulo, ConflictoRevision, ElementoNoEncontrado
 from rtvu.biblioteca import BibliotecaBase
 from rtvu.dialogos import PapeleraDialog, VersionesDialog
 
-CATEGORIAS = ["Liz Melby", "Liz Gladys", "Liz Marcelo", "Resúmenes"]
+CATEGORIAS = ["Liz Melbi", "Liz Gladys", "Liz Marcelo", "Resúmenes"]
 
 
 class PromptBiblioteca(BibliotecaBase):
