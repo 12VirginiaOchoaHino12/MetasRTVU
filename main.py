@@ -157,6 +157,51 @@ def icono_programa(nombre):
     return cache_iconos[clave]
 
 
+# ---- emojis a color para las listas (el Treeview los pinta en blanco y negro) ----
+cache_emoji = {}
+PALETA_EMOJI = ["#E11D2E", "#1132B4", "#F57C00", "#2E7D32", "#8E24AA", "#00897B"]
+
+
+def separar_emoji(nombre):
+    """'🏫 Noticiero Central' -> ('🏫', 'Noticiero Central')"""
+    texto = nombre.strip()
+    i = 0
+    while i < len(texto) and ord(texto[i]) > 0x2000 and not texto[i].isalnum():
+        i += 1
+    return texto[:i], texto[i:].strip()
+
+
+def icono_color(emoji, nombre, tam=28):
+    """Emoji a color como imagen; sin emoji, círculo de color con la inicial."""
+    clave = (emoji, "" if emoji else nombre, tam)
+    if clave in cache_emoji:
+        return cache_emoji[clave]
+    img = None
+    try:
+        from PIL import Image, ImageDraw, ImageFont, ImageTk
+        base = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+        dibujo = ImageDraw.Draw(base)
+        try:
+            if not emoji:
+                raise ValueError
+            fuente = ImageFont.truetype("seguiemj.ttf", 96)
+            dibujo.text((64, 64), emoji, font=fuente, anchor="mm", embedded_color=True)
+        except Exception:
+            color = PALETA_EMOJI[sum(map(ord, nombre or emoji)) % len(PALETA_EMOJI)]
+            dibujo.ellipse((6, 6, 122, 122), fill=color)
+            letra = (nombre or "?")[:1].upper()
+            try:
+                fuente = ImageFont.truetype("segoeuib.ttf", 72)
+                dibujo.text((64, 66), letra, font=fuente, anchor="mm", fill="#FFFFFF")
+            except Exception:
+                pass
+        img = ImageTk.PhotoImage(base.resize((tam, tam), Image.Resampling.LANCZOS))
+    except Exception:
+        img = None
+    cache_emoji[clave] = img   # guardarlo evita que Tk lo borre
+    return img
+
+
 # ==========================================
 # ESTILOS
 # ==========================================
@@ -432,6 +477,20 @@ def barra_tricolor(padre, horizontal=True, grosor=3):
     return marco
 
 
+def poner_divisor(padre, izq, der, ancho_izq=300, minimo_izq=180):
+    """Divisor arrastrable (cursor ↔) entre la lista de la izquierda y el panel derecho."""
+    divisor = tk.PanedWindow(
+        padre, orient="horizontal", bg=C_FONDO, bd=0,
+        sashwidth=12, sashrelief="ridge",
+        sashcursor="sb_h_double_arrow", opaqueresize=True,
+    )
+    divisor.lower()                       # los paneles quedan por encima
+    divisor.grid(row=0, column=0, sticky="nsew")
+    divisor.add(izq, minsize=minimo_izq, width=ancho_izq, stretch="never")
+    divisor.add(der, minsize=320, stretch="always")
+    return divisor
+
+
 def estilo_entrada(widget):
     widget.config(
         bg="#FFFFFF", fg=C_TEXTO, relief="flat", bd=0,
@@ -669,10 +728,11 @@ def actualizar_lista(seleccion=0):
     for i, meta in enumerate(metas):
         iid = str(i)
         mapa_iid[iid] = meta
+        emoji, texto = separar_emoji(meta["nombre"])
         tree.insert(
             "", "end", iid=iid,
-            text="   " + meta["nombre"],
-            image=icono_programa(meta["nombre"]) or "",
+            text="   " + texto,
+            image=icono_color(emoji, texto) or icono_programa(meta["nombre"]) or "",
             values=("›",)
         )
 
@@ -869,7 +929,7 @@ def copiar_meta():
 
 ventana = tk.Tk()
 ventana.title("Centro de Contenidos RTvU")
-_ancho = min(1100, ventana.winfo_screenwidth() - 40)
+_ancho = min(985, ventana.winfo_screenwidth() - 40)
 _alto = min(760, ventana.winfo_screenheight() - 110)
 ventana.geometry(
     f"{_ancho}x{_alto}+"
@@ -908,8 +968,7 @@ tk.Frame(contenedor_header, bg=C_ROJO, height=3).pack(fill="x")
 # ---- Contenido principal ----
 principal = tk.Frame(ventana, bg=C_FONDO)
 principal.grid(row=1, column=0, sticky="nsew", padx=20, pady=(10, 6))
-principal.columnconfigure(0, weight=1, minsize=300)
-principal.columnconfigure(1, weight=3)
+principal.columnconfigure(0, weight=1)
 principal.rowconfigure(0, weight=1)
 
 # ---- Panel izquierdo: lista de programas ----
@@ -967,7 +1026,7 @@ panel_derecho = tk.Frame(
     principal, bg=C_PANEL,
     highlightthickness=1, highlightbackground=C_BORDE
 )
-panel_derecho.grid(row=0, column=1, sticky="nsew", padx=(18, 0))
+poner_divisor(principal, panel_izquierdo, panel_derecho, 300, 180)
 
 contenido = tk.Frame(panel_derecho, bg=C_PANEL)
 contenido.pack(fill="both", expand=True, padx=20, pady=10)

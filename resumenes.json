@@ -2,40 +2,43 @@
     {
         "id": "3c9eb171f60245acba8af12c87347c1b",
         "nombre": "Resúmenes de Gladys",
-        "categoria": "Resúmenes de Gladys",
+        "categoria": "Eliminada",
         "texto": "",
         "detalle": "Resumenes",
         "emoji": "📴",
         "color": "#F57C00",
         "orden": 0,
-        "fecha": "2026-12-09"
+        "fecha": "2026-12-09",
+        "clave": "Resúmenes de Gladys"
     },
     {
         "id": "12f644b6193e47cf8cb4b791578a803c",
-        "categoria": "Gladys",
+        "categoria": "Eliminada",
         "nombre": "Gladys",
         "texto": "📱 TikTok | Noticias locales\n\n📰 RTvU te acerca los acontecimientos más relevantes de nuestra ciudad y el departamento, en un formato ágil y dinámico.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
         "fecha": "2026-12-09",
         "detalle": "Noticias locales",
         "emoji": "📰",
         "color": "#F57C00",
-        "orden": 1
+        "orden": 1,
+        "clave": "Gladys"
     },
     {
         "id": "a43806b37f3f4de082091e391a617dbf",
-        "categoria": "Melby",
+        "categoria": "Eliminada",
         "nombre": "Melby",
         "texto": "📩 TikTok | Noticias universitarias\n\n📚 RTvU te acerca las actividades, logros y acontecimientos más destacados de la comunidad universitaria.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
         "fecha": "2026-12-09",
         "detalle": "Noticias universitarias",
         "emoji": "📩",
         "color": "#1E88E5",
-        "orden": 2
+        "orden": 2,
+        "clave": "Melby"
     },
     {
         "id": "9c3a4e6ac7c34bdaa67ee072aa1670c1",
         "categoria": "Marcelo",
-        "nombre": "Lic. Marcelo",
+        "nombre": "resumen policial",
         "texto": "🚔 TikTok | Noticias policiales\n\nConoce los principales hechos, operativos y acontecimientos policiales que marcaron la jornada\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
         "fecha": "2026-12-09",
         "detalle": "Noticias policiales",
@@ -58,5 +61,75 @@
         "fecha": "2026-12-08",
         "nombre": "Gladys 2026-12-08",
         "texto": "📱 TikTok | Noticias locales\n\n📰 RTvU te acerca los acontecimientos más relevantes de nuestra ciudad y el departamento, en un formato ágil y dinámico.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n3️⃣ \n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl"
+    },
+    {
+        "id": "4ec4e2927e9e486cbe1a59fe62f1ec86",
+        "categoria": "Eliminada",
+        "nombre": "Nuevo resumen",
+        "detalle": "Nuevo",
+        "emoji": "📄",
+        "color": "#6D4C41",
+        "texto": "",
+        "fecha": "2026-12-09",
+        "clave": "Gladys"
+    },
+    {
+        "id": "5a5962a683c74ae886ed1fd5a4d5daeb",
+        "categoria": "Eliminada",
+        "nombre": "Nuevo resumen",
+        "detalle": "Nuevo",
+        "emoji": "📄",
+        "color": "#6D4C41",
+        "texto": "",
+        "fecha": "2026-12-09",
+        "clave": "Gladys"
+    },
+    {
+        "id": "46e4b23804464d8cac035ca89636272d",
+        "categoria": "op_5d7b174a",
+        "nombre": "{,ñ{ñ",
+        "detalle": ",-ññ{+}",
+        "emoji": "❁´◡`❁❁´◡`❁●◡●",
+        "color": "#F57C00",
+        "orden": 4,
+        "plantilla": "📱 TikTok | ,-ññ{+}\n\nEscribe aquí la descripción de esta sección.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
+        "texto": "📱 TikTok | ,-ññ{+}\n\nEscribe aquí la descripción de esta sección.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
+        "fecha": "2026-12-09"
+    },
+    {
+        "id": "0491b4f372a744d0b875e99bbd51554c",
+        "categoria": "Eliminada",
+        "nombre": "Nuevo resumen",
+        "detalle": "Nuevo",
+        "emoji": "📄",
+        "color": "#6D4C41",
+        "texto": "",
+        "fecha": "2026-12-09",
+        "clave": "Melby"
+    },
+    {
+        "id": "498f021de9cc4f1dbe2f937a2813e632",
+        "categoria": "op_4d783588",
+        "nombre": "gladys",
+        "detalle": "Resumenes",
+        "emoji": "📴",
+        "color": "#F57C00",
+        "orden": 5,
+        "plantilla": "📱 TikTok | Resumenes\n\nEscribe aquí la descripción de esta sección.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
+        "texto": "📱 TikTok | Resumenes\n\nEscribe aquí la descripción de esta sección.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
+        "fecha": "2026-12-09"
+    },
+    {
+        "id": "08ad08beca7d4ae78697ad0c62580354",
+        "categoria": "Eliminada",
+        "nombre": ",. ,-",
+        "detalle": "jk",
+        "emoji": "📴",
+        "color": "#C2185B",
+        "orden": 6,
+        "plantilla": "📱 TikTok | jk\n\nEscribe aquí la descripción de esta sección.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
+        "texto": "📱 TikTok | jk\n\nEscribe aquí la descripción de esta sección.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
+        "fecha": "2026-12-09",
+        "clave": "op_674a7b88"
     }
 ]

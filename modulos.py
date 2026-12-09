@@ -115,7 +115,7 @@ class Modulo(tk.Frame):
         # Derecha: solo el texto (y el enlace en los resúmenes)
         der = tk.Frame(self, bg=c["C_PANEL"], highlightthickness=1,
                        highlightbackground=c["C_BORDE"])
-        der.grid(row=0, column=1, sticky="nsew", padx=(18, 0))
+        c["poner_divisor"](self, izq, der, 300, 180)
         der.columnconfigure(0, weight=1)
 
         self.enlace = tk.StringVar()
@@ -208,8 +208,9 @@ class Modulo(tk.Frame):
             elegir = ids[0] if ids else None
         self.tree.delete(*self.tree.get_children())
         for item in self.items:
-            self.tree.insert("", "end", iid=item["id"],
-                             text="  " + (item["nombre"] or "(sin título)"))
+            emoji, texto = app["separar_emoji"](item["nombre"] or "(sin título)")
+            self.tree.insert("", "end", iid=item["id"], text="  " + texto,
+                             image=app["icono_color"](emoji, texto) or "")
         self.mostrar(next((i for i in self.items if i["id"] == elegir), None))
         if elegir:
             self.tree.selection_set(elegir)
@@ -286,8 +287,9 @@ class Modulo(tk.Frame):
         if copia_nueva:
             self.after_idle(lambda: self.cargar(guardado["id"]))
         elif self.tree.exists(guardado["id"]):
-            self.tree.item(guardado["id"],
-                           text="  " + (guardado["nombre"] or "(sin título)"))
+            emoji, texto = app["separar_emoji"](guardado["nombre"] or "(sin título)")
+            self.tree.item(guardado["id"], text="  " + texto,
+                           image=app["icono_color"](emoji, texto) or "")
         return True
 
     def cambiar_lista(self, funcion):
@@ -460,8 +462,7 @@ class ResumenesPanel(tk.Frame):
         self.firma = None
         self.dia = date.today().isoformat()
         self.clave_actual = RESUMENES_INICIALES[0]["clave"]
-        self.columnconfigure(0, weight=1, minsize=280)
-        self.columnconfigure(1, weight=3)
+        self.columnconfigure(0, weight=1)
         self.rowconfigure(0, weight=1)
         boton = c["crear_boton"]
 
@@ -488,13 +489,19 @@ class ResumenesPanel(tk.Frame):
         self.lista.bind("<Configure>", self._ajustar_lista)
         self.lienzo.bind("<Configure>", self._ajustar_lista)
         self.lienzo.bind("<MouseWheel>", self._rueda_lista)
-        boton(izq, "\u270f Editar opciones", self.abrir_editor, "primario",
-              pady=8).grid(row=2, column=0, sticky="ew", pady=(6, 0))
+        acciones_izq = tk.Frame(izq, bg=c["C_FONDO"])
+        acciones_izq.grid(row=2, column=0, sticky="ew", pady=(6, 0))
+        acciones_izq.columnconfigure(0, weight=1, uniform="b")
+        acciones_izq.columnconfigure(1, weight=1, uniform="b")
+        boton(acciones_izq, "\u270f Editar opciones", self.abrir_editor, "primario",
+              pady=8).grid(row=0, column=0, sticky="ew", padx=(0, 3))
+        boton(acciones_izq, "\U0001f5d1 Eliminar", self.eliminar_actual, "peligro",
+              pady=8).grid(row=0, column=1, sticky="ew", padx=(3, 0))
 
         # ----- derecha: hoja de trabajo -----
         der = tk.Frame(self, bg=c["C_PANEL"], highlightthickness=1,
                        highlightbackground=c["C_BORDE"])
-        der.grid(row=0, column=1, sticky="nsew", padx=(18, 0))
+        c["poner_divisor"](self, izq, der, 230, 170)
         der.columnconfigure(0, weight=1)
         der.rowconfigure(4, weight=1)
 
@@ -1020,6 +1027,23 @@ class ResumenesPanel(tk.Frame):
             return False
         self.cargar(self.clave_actual)
         return True
+
+    def eliminar_actual(self):
+        """Elimina la opción seleccionada (su texto queda guardado en el archivo)."""
+        if not self.guardar():
+            return
+        try:
+            o = self.opcion(self.clave_actual)
+        except StopIteration:
+            return
+        if len(self.opciones) <= 1:
+            messagebox.showinfo("Resúmenes", "Debe quedar al menos una opción.")
+            return
+        if not messagebox.askyesno(
+                "Eliminar", f"¿Eliminar «{o['nombre']}»?\nYa no aparecerá en la lista "
+                "(su texto queda guardado en el archivo)."):
+            return
+        self._eliminar_opcion(o["clave"])
 
     def abrir_editor(self):
         if self.modo_plantilla:
