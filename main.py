@@ -333,7 +333,7 @@ def crear_encabezado(padre):
         y_titulo = centro - 12
 
         id_titulo = texto_con_sombra(
-            lienzo, x, y_titulo, "METAS",
+            lienzo, x, y_titulo, "CENTRO DE CONTENIDOS",
             fuente_titulo, "#FFFFFF", anchor="w"
         )
         derecha = lienzo.bbox(id_titulo)[2]
@@ -344,12 +344,12 @@ def crear_encabezado(padre):
             fill=C_ROJO, outline=""
         )
         texto_con_sombra(
-            lienzo, derecha + 32, y_titulo, "Facebook",
+            lienzo, derecha + 32, y_titulo, "RTvU",
             fuente_titulo, "#6FB0FF", anchor="w"
         )
         texto_con_sombra(
             lienzo, x, centro + 26,
-            "UTO",
+            "Universidad Técnica de Oruro",
             (FUENTE, 11), "#DCE6FF", anchor="w"
         )
 
@@ -868,7 +868,7 @@ def copiar_meta():
 # ==========================================
 
 ventana = tk.Tk()
-ventana.title("Metas — Facebook")
+ventana.title("Centro de Contenidos RTvU")
 _ancho = min(1100, ventana.winfo_screenwidth() - 40)
 _alto = min(760, ventana.winfo_screenheight() - 110)
 ventana.geometry(

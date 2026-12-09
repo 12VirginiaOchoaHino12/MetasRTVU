@@ -3,28 +3,45 @@
         "id": "3c9eb171f60245acba8af12c87347c1b",
         "nombre": "Resúmenes de Gladys",
         "categoria": "Resúmenes de Gladys",
-        "texto": ""
+        "texto": "",
+        "detalle": "Resumenes",
+        "emoji": "📴",
+        "color": "#F57C00",
+        "orden": 0,
+        "fecha": "2026-12-09"
     },
     {
         "id": "12f644b6193e47cf8cb4b791578a803c",
         "categoria": "Gladys",
-        "nombre": "Resúmenes de Gladys",
-        "texto": "📱 TikTok | Noticias locales\n\n📰 RTvU te acerca los acontecimientos más relevantes de nuestra ciudad y el departamento, en un formato ágil y dinámico.\n\n1️⃣ * jkñkñkp{l\n*\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n\n\n\n\n\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
-        "fecha": "2026-12-08"
+        "nombre": "Gladys",
+        "texto": "📱 TikTok | Noticias locales\n\n📰 RTvU te acerca los acontecimientos más relevantes de nuestra ciudad y el departamento, en un formato ágil y dinámico.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
+        "fecha": "2026-12-09",
+        "detalle": "Noticias locales",
+        "emoji": "📰",
+        "color": "#F57C00",
+        "orden": 1
     },
     {
         "id": "a43806b37f3f4de082091e391a617dbf",
         "categoria": "Melby",
-        "nombre": "Resúmenes de Melby",
+        "nombre": "Melby",
         "texto": "📩 TikTok | Noticias universitarias\n\n📚 RTvU te acerca las actividades, logros y acontecimientos más destacados de la comunidad universitaria.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
-        "fecha": "2026-12-08"
+        "fecha": "2026-12-09",
+        "detalle": "Noticias universitarias",
+        "emoji": "📩",
+        "color": "#1E88E5",
+        "orden": 2
     },
     {
         "id": "9c3a4e6ac7c34bdaa67ee072aa1670c1",
         "categoria": "Marcelo",
-        "nombre": "Resúmenes de Marcelo",
+        "nombre": "Lic. Marcelo",
         "texto": "🚔 TikTok | Noticias policiales\n\nConoce los principales hechos, operativos y acontecimientos policiales que marcaron la jornada\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl",
-        "fecha": "2026-12-08"
+        "fecha": "2026-12-09",
+        "detalle": "Noticias policiales",
+        "emoji": "🚔",
+        "color": "#D32F2F",
+        "orden": 3
     },
     {
         "id": "3c22a55836ff4b318d64a51cf12d1a64",
@@ -33,5 +50,13 @@
         "fecha": "2026-12-07",
         "nombre": "Marcelo 2026-12-07",
         "texto": "🚔 TikTok | Noticias policiales\n\nConoce los principales hechos, operativos y acontecimientos policiales que marcaron la jornada\n\n1️⃣ \n\n\n2️⃣ **\n\n\n3️⃣ **\n\n\n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl"
+    },
+    {
+        "id": "2fcc844cc6ba4aa1abf4ae4971e4d594",
+        "categoria": "Historial",
+        "clave": "Gladys",
+        "fecha": "2026-12-08",
+        "nombre": "Gladys 2026-12-08",
+        "texto": "📱 TikTok | Noticias locales\n\n📰 RTvU te acerca los acontecimientos más relevantes de nuestra ciudad y el departamento, en un formato ágil y dinámico.\n\n1️⃣ **\n\n\n2️⃣ **\n\n\n3️⃣ **\n\n3️⃣ \n4️⃣ **\n\n\n5️⃣ **\n\n\n6️⃣ **\n\n\n7️⃣ **\n\n\n8️⃣ **\n\n\n9️⃣ **\n\n\n1️⃣0️⃣ **\n\n\n📲 *No te quedes afuera de las noticias… Síguenos en:*\n*Facebook:* https://tinyurl.com/2t3d2xf2\n*Instagram:* https://surl.li/wuvntk\n*TikTok:* https://surl.li/liklmj\n*WhatsApp:* https://is.gd/D9UhBl"
     }
 ]
