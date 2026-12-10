@@ -845,6 +845,43 @@ class ResumenesPanel(tk.Frame):
         self.area.edit_reset()
         self.actual = dict(item)
 
+    # ----- ver los cambios que otra PC guardó -----
+    _mod_visto = None
+
+    def vigilar(self):
+        """Cada 3 s: si otra PC guardó, muestra su texto sin pisar lo que escribes."""
+        try:
+            if (self.winfo_ismapped() and not self.modo_plantilla
+                    and not self.tarea and self.actual):
+                mod = self.ruta.stat().st_mtime_ns
+                if mod != self._mod_visto:
+                    self._mod_visto = mod
+                    self._actualizar_si_cambio()
+        except (OSError, ValueError, tk.TclError):
+            pass
+        self.after(3000, self.vigilar)
+
+    def _actualizar_si_cambio(self):
+        todos = leer(self.ruta)
+        self._actualizar_opciones(todos)      # opciones nuevas o renombradas
+        claves = [o["clave"] for o in self.opciones]
+        if self.clave_actual not in claves:   # otra PC eliminó esta opción
+            self.cargar()
+            return
+        self.marcar(self.clave_actual)
+        item = next((i for i in todos if i["id"] == self.actual["id"]), None)
+        if item is None:
+            return
+        if self.area.get("1.0", "end-1c") != self.actual.get("texto", ""):
+            return                            # estás escribiendo: no se pisa
+        if item.get("texto", "") != self.actual.get("texto", ""):
+            posicion = self.area.index("insert")
+            self.mostrar(item)
+            try:
+                self.area.mark_set("insert", posicion)
+            except tk.TclError:
+                pass
+
     # ----- guardar la hoja del d\u00eda -----
     def programar(self, *args):
         if not self.actual or self.modo_plantilla:
@@ -1232,6 +1269,8 @@ def agregar(principal_py):
     for titulo, tipo in (("Resúmenes", "resumenes"),
                          ("Prompts", "prompts")):
         paneles[titulo] = (ResumenesPanel(ventana) if tipo == "resumenes" else Modulo(ventana, tipo))
+
+    paneles["Resúmenes"].after(3000, paneles["Resúmenes"].vigilar)
 
     menu = tk.Frame(app["contenedor_header"], bg=app["C_AZUL"])
     menu.pack(fill="x")
