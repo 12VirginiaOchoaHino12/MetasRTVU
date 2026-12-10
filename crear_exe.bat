@@ -16,6 +16,8 @@ copy "logo.png" "dist\MetasRTVU\"
 copy "fondo_encabezado.png" "dist\MetasRTVU\"
 copy "fondo_copiar.png" "dist\MetasRTVU\"
 copy "metas.json" "dist\MetasRTVU\"
+copy "metas_manana.json" "dist\MetasRTVU\"
+copy "metas_tarde.json" "dist\MetasRTVU\"
 
 if errorlevel 1 (
     echo ERROR: Falló la copia de recursos.

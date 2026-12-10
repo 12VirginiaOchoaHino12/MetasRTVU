@@ -23,7 +23,16 @@ if getattr(sys, "frozen", False):
 else:
     CARPETA = Path(__file__).resolve().parent
 
-ARCHIVO_METAS = CARPETA / "metas.json"
+ARCHIVO_METAS_ANTIGUO = CARPETA / "metas.json"
+ARCHIVOS_TURNO = {
+    "manana": CARPETA / "metas_manana.json",
+    "tarde": CARPETA / "metas_tarde.json",
+}
+TITULOS_TURNO = {
+    "manana": "METAS DE LA MAÑANA",
+    "tarde": "METAS DE LA TARDE",
+}
+ARCHIVO_METAS = ARCHIVOS_TURNO["manana"]
 
 # --- IMÁGENES (todas opcionales; ponlas en la misma carpeta del programa) ---
 # Las letras siempre las dibuja el programa ENCIMA de estas imágenes.
@@ -92,7 +101,7 @@ def cargar_metas():
 
 
 def guardar_metas():
-    temporal = ARCHIVO_METAS.with_name("metas.tmp")
+    temporal = ARCHIVO_METAS.with_suffix(".tmp")
 
     with open(temporal, "w", encoding="utf-8") as archivo:
         json.dump(
@@ -103,6 +112,21 @@ def guardar_metas():
         )
 
     temporal.replace(ARCHIVO_METAS)
+
+
+def preparar_archivos_turno():
+    """Si falta metas_manana.json o metas_tarde.json, lo crea copiando
+    metas.json (que no se toca). Si no existe metas.json, crea lista vacía."""
+    for ruta in ARCHIVOS_TURNO.values():
+        if ruta.exists():
+            continue
+        if ARCHIVO_METAS_ANTIGUO.exists():
+            ruta.write_text(
+                ARCHIVO_METAS_ANTIGUO.read_text(encoding="utf-8"),
+                encoding="utf-8"
+            )
+        else:
+            ruta.write_text("[]", encoding="utf-8")
 
 
 # ==========================================
@@ -945,11 +969,12 @@ if icono_img is not None:
     ventana.iconphoto(True, icono_img)
 
 try:
+    preparar_archivos_turno()
     metas = cargar_metas()
 except (OSError, json.JSONDecodeError, ValueError) as error:
     messagebox.showerror(
         "Error al leer las metas",
-        f"No se pudo leer metas.json:\n{error}",
+        f"No se pudo leer {ARCHIVO_METAS.name}:\n{error}",
         parent=ventana
     )
     ventana.destroy()
@@ -977,10 +1002,11 @@ panel_izquierdo.grid(row=0, column=0, sticky="nsew")
 panel_izquierdo.rowconfigure(1, weight=1)
 panel_izquierdo.columnconfigure(0, weight=1)
 
-tk.Label(
-    panel_izquierdo, text="PROGRAMAS",
+titulo_programas = tk.Label(
+    panel_izquierdo, text=TITULOS_TURNO["manana"],
     font=(FUENTE, 10, "bold"), bg=C_FONDO, fg=C_AZUL
-).grid(row=0, column=0, sticky="w", pady=(0, 8))
+)
+titulo_programas.grid(row=0, column=0, sticky="w", pady=(0, 8))
 
 marco_lista = tk.Frame(
     panel_izquierdo, bg=C_PANEL,
@@ -1136,6 +1162,17 @@ tree.bind("<Delete>", eliminar_meta)
 actualizar_lista()
 actualizar_vista()
 comprobar_reloj()
+
+
+def cambiar_turno(turno):
+    """Cambia entre metas de la mañana y de la tarde (misma pantalla)."""
+    global ARCHIVO_METAS
+    ARCHIVO_METAS = ARCHIVOS_TURNO[turno]
+    metas[:] = cargar_metas()
+    titulo_programas.config(text=TITULOS_TURNO[turno])
+    actualizar_lista()
+    actualizar_vista()
+
 
 import modulos
 modulos.agregar(globals())

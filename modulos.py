@@ -494,9 +494,11 @@ class ResumenesPanel(tk.Frame):
         acciones_izq.columnconfigure(0, weight=1, uniform="b")
         acciones_izq.columnconfigure(1, weight=1, uniform="b")
         boton(acciones_izq, "\u270f Editar opciones", self.abrir_editor, "primario",
-              pady=8).grid(row=0, column=0, sticky="ew", padx=(0, 3))
+              pady=8, font=("Segoe UI Emoji", 10, "bold")).grid(row=0, column=0, sticky="ew", padx=(0, 3))
+        boton(acciones_izq, "\u2795 Nuevo", self.nuevo_resumen, "secundario",
+              pady=8, font=("Segoe UI Emoji", 10)).grid(row=0, column=1, sticky="ew", padx=3)
         boton(acciones_izq, "\U0001f5d1 Eliminar", self.eliminar_actual, "peligro",
-              pady=8).grid(row=0, column=1, sticky="ew", padx=(3, 0))
+              pady=8, font=("Segoe UI Emoji", 10)).grid(row=0, column=2, sticky="ew", padx=(3, 0))
 
         # ----- derecha: hoja de trabajo -----
         der = tk.Frame(self, bg=c["C_PANEL"], highlightthickness=1,
@@ -537,7 +539,7 @@ class ResumenesPanel(tk.Frame):
         self.barra.grid(row=3, column=0, sticky="ew", padx=16, pady=(0, 6))
         for n, emoji in enumerate(_NUM):
             boton(self.barra, str(n), lambda e=emoji: self.insertar(e + " "),
-                  width=2).pack(side="left", padx=1)
+                  width=2, font=("Segoe UI Emoji", 12)).pack(side="left", padx=1)
         self.barra.grid_remove()
 
         # hoja con barra para subir y bajar
@@ -1028,6 +1030,30 @@ class ResumenesPanel(tk.Frame):
         self.cargar(self.clave_actual)
         return True
 
+    def nuevo_resumen(self):
+        """Crea un nuevo resumen en blanco bajo la opción actual."""
+        if not self.guardar():
+            return
+        try:
+            todos = leer(self.ruta)
+            hoy = date.today().isoformat()
+            nuevo = {
+                "id": uuid.uuid4().hex,
+                "categoria": self.clave_actual,
+                "nombre": "Nuevo resumen",
+                "detalle": "Nuevo",
+                "emoji": "📄",
+                "color": "#6D4C41",
+                "texto": "",
+                "fecha": hoy,
+            }
+            todos.append(nuevo)
+            escribir(self.ruta, todos)
+        except (OSError, ValueError) as error:
+            messagebox.showerror("Error al crear", str(error))
+            return
+        self.cargar(self.clave_actual)
+
     def eliminar_actual(self):
         """Elimina la opción seleccionada (su texto queda guardado en el archivo)."""
         if not self.guardar():
@@ -1198,7 +1224,11 @@ class ResumenesPanel(tk.Frame):
 def agregar(principal_py):
     app.update(principal_py)
     ventana = app["ventana"]
-    paneles = {"Metas": app["principal"]}
+    TURNOS = {"Metas de la mañana": "manana", "Metas de la tarde": "tarde"}
+    paneles = {
+        "Metas de la mañana": app["principal"],
+        "Metas de la tarde": app["principal"],
+    }
     for titulo, tipo in (("Resúmenes", "resumenes"),
                          ("Prompts", "prompts")):
         paneles[titulo] = (ResumenesPanel(ventana) if tipo == "resumenes" else Modulo(ventana, tipo))
@@ -1206,7 +1236,7 @@ def agregar(principal_py):
     menu = tk.Frame(app["contenedor_header"], bg=app["C_AZUL"])
     menu.pack(fill="x")
     botones = {}
-    visible = {"titulo": "Metas"}
+    visible = {"titulo": "Metas de la mañana"}
 
     def mostrar(titulo):
         anterior = paneles[visible["titulo"]]
@@ -1216,6 +1246,8 @@ def agregar(principal_py):
         panel = paneles[titulo]
         if isinstance(panel, (Modulo, ResumenesPanel)):
             panel.cargar()      # trae los cambios de otras computadoras
+        if titulo in TURNOS:
+            app["cambiar_turno"](TURNOS[titulo])
         panel.grid(row=1, column=0, sticky="nsew", padx=20, pady=(10, 6))
         visible["titulo"] = titulo
         for nombre, b in botones.items():
@@ -1228,7 +1260,7 @@ def agregar(principal_py):
             activebackground=app["C_AZUL_OSC"], activeforeground="#FFFFFF",
             relief="flat", bd=0, padx=20, pady=6, cursor="hand2")
         botones[titulo].pack(side="left")
-    mostrar("Metas")
+    mostrar("Metas de la mañana")
 
     def cerrar():
         if all(p.guardar() for p in paneles.values() if isinstance(p, (Modulo, ResumenesPanel))):
