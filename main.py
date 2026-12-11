@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, font as tkfont
 import json
 import re
+import os
 import sys
 import unicodedata
 from pathlib import Path
@@ -22,6 +23,32 @@ if getattr(sys, "frozen", False):
     CARPETA = Path(sys.executable).resolve().parent
 else:
     CARPETA = Path(__file__).resolve().parent
+
+class _RegistroErrores:
+    """Sin ventana negra los errores no tienen dónde mostrarse:
+    se guardan en errores_<PC>.log junto al programa."""
+
+    def write(self, texto):
+        try:
+            nombre = f"errores_{os.environ.get('COMPUTERNAME', 'PC')}.log"
+            with open(CARPETA / nombre, "a", encoding="utf-8") as archivo:
+                archivo.write(texto)
+        except OSError:
+            pass
+        return len(texto)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+
+if getattr(sys, "frozen", False):
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w")
+    sys.stderr = _RegistroErrores()
+
 
 ARCHIVO_METAS_ANTIGUO = CARPETA / "metas.json"
 ARCHIVOS_TURNO = {

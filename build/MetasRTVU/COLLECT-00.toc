@@ -14,6 +14,10 @@
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_imagingcms.cp314-win_amd64.pyd',
    'EXTENSION'),
+  ('PIL\\_imagingft.cp314-win_amd64.pyd',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_imagingft.cp314-win_amd64.pyd',
+   'EXTENSION'),
   ('PIL\\_imagingmath.cp314-win_amd64.pyd',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_imagingmath.cp314-win_amd64.pyd',
@@ -3770,6 +3774,10 @@
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\_tkinter.pyd',
    'EXTENSION'),
+  ('_uuid.pyd',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\_uuid.pyd',
+   'EXTENSION'),
   ('_wmi.pyd',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\_wmi.pyd',
@@ -3962,9 +3970,6 @@
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\DLLs\\libssl-3.dll',
    'BINARY'),
-  ('logo.png',
-   'C:\\Users\\RYZEN 3\\OneDrive\\Desktop\\MetasRTVU\\logo.png',
-   'DATA'),
   ('numpy-2.5.3.dist-info\\DELVEWHEEL',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\numpy-2.5.3.dist-info\\DELVEWHEEL',

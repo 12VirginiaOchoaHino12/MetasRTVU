@@ -108,6 +108,14 @@
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageColor.py',
    'PYMODULE'),
+  ('PIL.ImageDraw',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageDraw.py',
+   'PYMODULE'),
+  ('PIL.ImageDraw2',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageDraw2.py',
+   'PYMODULE'),
   ('PIL.ImageFile',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageFile.py',
@@ -115,6 +123,10 @@
   ('PIL.ImageFilter',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageFilter.py',
+   'PYMODULE'),
+  ('PIL.ImageFont',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageFont.py',
    'PYMODULE'),
   ('PIL.ImageMath',
    'C:\\Users\\RYZEN '
@@ -132,6 +144,10 @@
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImagePalette.py',
    'PYMODULE'),
+  ('PIL.ImagePath',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImagePath.py',
+   'PYMODULE'),
   ('PIL.ImageQt',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageQt.py',
@@ -143,6 +159,10 @@
   ('PIL.ImageShow',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageShow.py',
+   'PYMODULE'),
+  ('PIL.ImageText',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageText.py',
    'PYMODULE'),
   ('PIL.ImageTk',
    'C:\\Users\\RYZEN '
@@ -956,6 +976,9 @@
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\mimetypes.py',
    'PYMODULE'),
+  ('modulos',
+   'C:\\Users\\RYZEN 3\\OneDrive\\Desktop\\MetasRTVU\\modulos.py',
+   'PYMODULE'),
   ('multiprocessing',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\__init__.py',
@@ -1756,9 +1779,17 @@
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\constants.py',
    'PYMODULE'),
+  ('tkinter.font',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\font.py',
+   'PYMODULE'),
   ('tkinter.messagebox',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\messagebox.py',
+   'PYMODULE'),
+  ('tkinter.simpledialog',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\simpledialog.py',
    'PYMODULE'),
   ('tkinter.ttk',
    'C:\\Users\\RYZEN '
@@ -1851,6 +1882,10 @@
   ('urllib.response',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\response.py',
+   'PYMODULE'),
+  ('uuid',
+   'C:\\Users\\RYZEN '
+   '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\uuid.py',
    'PYMODULE'),
   ('webbrowser',
    'C:\\Users\\RYZEN '

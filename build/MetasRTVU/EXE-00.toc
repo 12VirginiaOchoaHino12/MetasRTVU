@@ -3,8 +3,7 @@
  False,
  False,
  True,
- 'C:\\Users\\RYZEN '
- '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\bootloader\\images\\icon-windowed.ico',
+ ['C:\\Users\\RYZEN 3\\OneDrive\\Desktop\\MetasRTVU\\icono.ico'],
  None,
  False,
  False,
@@ -84,7 +83,7 @@
  [],
  False,
  False,
- 1791953291,
+ 1797017890,
  [('runw.exe',
    'C:\\Users\\RYZEN '
    '3\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\bootloader\\Windows-64bit-intel\\runw.exe',
